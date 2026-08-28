@@ -94,7 +94,7 @@ sprintf('Não fumantes - Media: %s, limite inferior: %s, limite superior: %s', m
 val_p<- function (c,j) {
   
   val<-0
-  n<- length(ent)
+  n<- length(c)
   for(t in 1:n) {
     
   val<-val+c[t]/(1+j)^t

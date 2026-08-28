@@ -19,12 +19,16 @@ library(ggplot2)
 ##Importar os dados de interesse (Yahoo Finanças)---------------------------------------------
 
 #Indicar quais os tickers
-tickers <- c("PETR4.SA", "BBAS3.SA", "ABEV3.SA",
-             "ITUB4.SA", "PRIO3.SA", "VALE3.SA", "STBP3.SA", "RAIL3.SA", "TOTS3.SA"
-             ,"TAEE11.SA", "CYRE3.SA",	"EMBR3.SA",	"WEGE3.SA",	"EZTC3.SA",	"RADL3.SA"
-             ,	"CSNA3.SA",	"ELET3.SA",	"BPAN4.SA",	"UGPA3.SA",	"DASA3.SA",
-             	"MSFT",	"NVDA",	"INTC",	"BA",	"IBM",	"PG", "AMZN", "WBA", "UNH", "MRK"
-)
+tickers <-c("CURY3.SA", "CXSE3.SA", "CYRE3.SA", "DIRR3.SA",
+            "ITSA4.SA", "ITUB4.SA", "PETR4.SA", "POMO4.SA",
+            "RECV3.SA", "VALE3.SA")
+
+  #c("PETR4.SA", "BBAS3.SA", "ABEV3.SA",
+   #          "ITUB4.SA", "PRIO3.SA", "VALE3.SA", "STBP3.SA", "RAIL3.SA", "TOTS3.SA"
+    #         ,"TAEE11.SA", "CYRE3.SA",	"EMBR3.SA",	"WEGE3.SA",	"EZTC3.SA",	"RADL3.SA"
+     #        ,	"CSNA3.SA",	"ELET3.SA",	"BPAN4.SA",	"UGPA3.SA",	"DASA3.SA",
+      #       	"MSFT",	"NVDA",	"INTC",	"BA",	"IBM",	"PG", "AMZN", "WBA", "UNH", "MRK"
+#)
 
 #Definir a data de início de coleta
 
@@ -39,23 +43,28 @@ preco <- getSymbols(tickers,
   reduce(merge) %>%
   `colnames<-`(tickers)
 
-rm(PETR4.SA, BBAS3.SA, ABEV3.SA,
-   ITUB4.SA, PRIO3.SA, VALE3.SA, STBP3.SA, RAIL3.SA, TOTS3.SA,TAEE11.SA,
-   CYRE3.SA,	EMBR3.SA,	WEGE3.SA,	EZTC3.SA,	RADL3.SA,	CSNA3.SA,	ELET3.SA,
-   BPAN4.SA, UGPA3.SA,	DASA3.SA,
-   MSFT,	NVDA,	INTC,	BA,	IBM,	PG, AMZN, WBA, UNH, MRK)
+rm(CURY3.SA, CXSE3.SA, CYRE3.SA, DIRR3.SA,
+   ITSA4.SA, ITUB4.SA, PETR4.SA, POMO4.SA,
+   RECV3.SA, VALE3.SA
+
+)
+#rm(PETR4.SA, BBAS3.SA, ABEV3.SA,
+ #  ITUB4.SA, PRIO3.SA, VALE3.SA, STBP3.SA, RAIL3.SA, TOTS3.SA,TAEE11.SA,
+  # CYRE3.SA,	EMBR3.SA,	WEGE3.SA,	EZTC3.SA,	RADL3.SA,	CSNA3.SA,	ELET3.SA,
+  ## BPAN4.SA, UGPA3.SA,	DASA3.SA,
+  # MSFT,	NVDA,	INTC,	BA,	IBM,	PG, AMZN, WBA, UNH, MRK)
 
 
 ##Importar os dados de renda fixa para o Brasil -----------------------------
-imab5 <- readxl::read_excel("C:/Users/Arthu/Downloads/IMAB5-HISTORICO.xlsx")
+imab5 <- readxl::read_excel("C:/Users/Arthu/OneDrive/Documentos/MeusProjetos/R_Study_cases/UFPE/MARKWITZ Analysis/IMAB5-HISTORICO.xlsx")
 imab5 <- imab5[,2:3]
 colnames(imab5) <- c("data", "imab5")
 
-irfm1 <- readxl::read_excel("C:/Users/Arthu/Downloads/IRFM1-HISTORICO.xlsx")
+irfm1 <- readxl::read_excel("C:/Users/Arthu/OneDrive/Documentos/MeusProjetos/R_Study_cases/UFPE/MARKWITZ Analysis/IRFM1-HISTORICO.xlsx")
 irfm1 <- irfm1[,2:3]
 colnames(irfm1) <- c("data", "irfm1")
 
-imas <- readxl::read_excel("C:/Users/Arthu/Downloads/IMAS-HISTORICO.xlsx")
+imas <- readxl::read_excel("C:/Users/Arthu/OneDrive/Documentos/MeusProjetos/R_Study_cases/UFPE/MARKWITZ Analysis/IMAS-HISTORICO.xlsx")
 imas <- imas[,2:3]
 colnames(imas) <- c("data", "imas")
 
@@ -69,13 +78,13 @@ rf <- xts::xts(rf[,2:4], order.by = rf$date)
 
 ##Adicionar a variável cambial e corrigir os preços internacionais
 
-dolar <- read.csv("C:/Users/Arthu/Downloads/BRL=X.csv")
+dolar <- read.csv("C:/Users/Arthu/OneDrive/Documentos/MeusProjetos/R_Study_cases/UFPE/MARKWITZ Analysis/BRL=X.csv")
 dolar <- dolar[,c(1,5)]
 dolar$Date <- as.Date(dolar$Date)
 colnames(dolar) <- c("data", "dolar")
 
 
-euro <- read.csv("C:/Users/Arthu/Downloads/EURBRL=X.csv")
+euro <- read.csv("C:/Users/Arthu/OneDrive/Documentos/MeusProjetos/R_Study_cases/UFPE/MARKWITZ Analysis/EURBRL=X.csv")
 euro <- euro[,c(1,5)]
 euro$Date <- as.Date(euro$Date)
 colnames(euro) <- c("data", "euro")
@@ -375,3 +384,4 @@ r_opt_rebal <- Return.portfolio(R = retorno_ativos,
 colnames(r_opt_rebal) <- "base"
 
 charts.PerformanceSummary(r_opt_rebal, main = "Return")
+
