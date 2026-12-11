@@ -1,0 +1,13 @@
+nivel,desfecho,media,erro_padrao
+Seguran<c3><a7>a alimentar,Participa<c3><a7><c3><a3>o na for<c3><a7>a de trabalho,0.47138304112430496,0.003322788429214925
+IA leve,Participa<c3><a7><c3><a3>o na for<c3><a7>a de trabalho,0.5058380261768256,0.0042555965255461825
+IA moderada,Participa<c3><a7><c3><a3>o na for<c3><a7>a de trabalho,0.5043134330116699,0.0068352726647279306
+IA grave,Participa<c3><a7><c3><a3>o na for<c3><a7>a de trabalho,0.47727754552503593,0.007724486819851067
+Seguran<c3><a7>a alimentar,Informalidade (entre ocupados),0.6670790857596509,0.005599068514738956
+IA leve,Informalidade (entre ocupados),0.7528431282888045,0.006366026101261819
+IA moderada,Informalidade (entre ocupados),0.8219390202674814,0.008982186995163524
+IA grave,Informalidade (entre ocupados),0.8535671910221584,0.010576107561892777
+Seguran<c3><a7>a alimentar,Horas habituais (entre ocupados),36.283319061037126,0.15207345856265098
+IA leve,Horas habituais (entre ocupados),34.13440648913241,0.1965303536642688
+IA moderada,Horas habituais (entre ocupados),32.105364324612424,0.35925326657254153
+IA grave,Horas habituais (entre ocupados),31.187278346580868,0.44244227940707925
